@@ -1,0 +1,43 @@
+package app.template.patches.upf.core
+
+/**
+ * Universal Patch Framework
+ * Fingerprint specification manager.
+ *
+ * Stores and validates fingerprint specifications.
+ * Actual DEX matching is delegated to Morphe Patcher.
+ */
+object UPFFingerprintEngine {
+
+    private val fingerprints =
+        linkedMapOf<String, UPFFingerprintSpec>()
+
+    @Synchronized
+    fun register(spec: UPFFingerprintSpec) {
+        require(!fingerprints.containsKey(spec.id)) {
+            "Fingerprint already registered: ${spec.id}"
+        }
+
+        fingerprints[spec.id] = spec
+    }
+
+    @Synchronized
+    fun find(id: String): UPFFingerprintSpec? {
+        return fingerprints[id]
+    }
+
+    @Synchronized
+    fun getAll(): List<UPFFingerprintSpec> {
+        return fingerprints.values.toList()
+    }
+
+    @Synchronized
+    fun remove(id: String): Boolean {
+        return fingerprints.remove(id) != null
+    }
+
+    @Synchronized
+    fun count(): Int {
+        return fingerprints.size
+    }
+}
