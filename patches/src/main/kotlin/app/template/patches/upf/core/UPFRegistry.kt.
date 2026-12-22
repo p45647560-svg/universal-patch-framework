@@ -1,0 +1,39 @@
+package app.template.patches.upf.core
+
+/**
+ * Universal Patch Framework
+ * Central module registry.
+ */
+object UPFRegistry {
+
+    private val modules = linkedMapOf<String, UPFModule>()
+
+    @Synchronized
+    fun register(module: UPFModule) {
+        require(!modules.containsKey(module.id)) {
+            "Module already registered: ${module.id}"
+        }
+
+        modules[module.id] = module
+    }
+
+    @Synchronized
+    fun get(id: String): UPFModule? {
+        return modules[id]
+    }
+
+    @Synchronized
+    fun unregister(id: String): Boolean {
+        return modules.remove(id) != null
+    }
+
+    @Synchronized
+    fun getAll(): List<UPFModule> {
+        return modules.values.toList()
+    }
+
+    @Synchronized
+    fun count(): Int {
+        return modules.size
+    }
+}
